@@ -1,0 +1,38 @@
+.eye {
+  fill: white;
+}
+
+:global(.dark) .eye {
+  fill: black;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .running {
+    animation: bob 180ms steps(2) infinite alternate;
+  }
+
+  .running .near,
+  .running .far {
+    transform-origin: 12px 12px;
+    animation: stride 180ms steps(3) infinite alternate;
+  }
+
+  .running .far {
+    animation-direction: alternate-reverse;
+  }
+}
+
+@keyframes stride {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-2px);
+  }
+}

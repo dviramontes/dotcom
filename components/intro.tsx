@@ -1,8 +1,10 @@
+import { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import SubIntro from './subintro'
 
 const Intro = ({ isHome }: { isHome: boolean }) => {
+  const portrait = useRef<HTMLAnchorElement>(null)
   const Name = isHome ? 'h1' : 'p'
   return (
     <div className="flex flex-col-reverse items-center justify-center gap-5 pb-12 pt-16 text-center sm:flex-row sm:gap-8 sm:text-left">
@@ -10,12 +12,13 @@ const Intro = ({ isHome }: { isHome: boolean }) => {
         <Name className="text-[clamp(1.75rem,6vw,3rem)] font-bold leading-tight tracking-tighter">
           <Link href="/">David Viramontes</Link>
         </Name>
-        <SubIntro />
+        <SubIntro portrait={portrait} />
       </div>
       <Link
+        ref={portrait}
         href="/about"
         aria-label="About David Viramontes"
-        className="rounded-full"
+        className="relative z-10 rounded-full"
       >
         <Image
           src="/assets/blog/authors/david.webp"
