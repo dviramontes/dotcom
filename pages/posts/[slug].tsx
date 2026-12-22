@@ -17,13 +17,6 @@ type Props = {
 export default function Post({ post, preview }: Props) {
   const router = useRouter()
   const pageTitle = `${post.title} | ${CMS_NAME}`
-  const postImage = post.ogImage?.url || post.coverImage
-  const ogImageUrl = postImage
-    ? postImage.startsWith('http')
-      ? postImage
-      : `https://www.dviramontes.com${postImage}`
-    : undefined
-
   if (!router.isFallback && !post?.slug) {
     return <ErrorPage statusCode={404} />
   }
@@ -36,7 +29,8 @@ export default function Post({ post, preview }: Props) {
           <EntryArticle
             title={post.title}
             headTitle={pageTitle}
-            ogImageUrl={ogImageUrl}
+            description={post.excerpt}
+            ogImageUrl={post.ogImage?.url}
             coverImage={post.coverImage}
             date={post.date}
             author={post.author}
@@ -61,6 +55,7 @@ export async function getStaticProps({ params }: Params) {
     'slug',
     'author',
     'content',
+    'excerpt',
     'ogImage',
     'coverImage',
   ])

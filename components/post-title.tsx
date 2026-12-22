@@ -1,6 +1,5 @@
 import { ReactNode } from 'react'
 import TILTitle from './til-title'
-import { titleStyles } from './title-styles'
 
 type Props = {
   children?: ReactNode
@@ -12,7 +11,7 @@ const PostTitle = ({ children, isTIL }: Props) => {
     return <TILTitle>{children}</TILTitle>
   }
 
-  return <h1 className={`${titleStyles} mb-12`}>{children}</h1>
+  return <h1 className="page-title">{children}</h1>
 }
 
 export default PostTitle

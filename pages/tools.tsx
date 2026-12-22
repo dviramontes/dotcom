@@ -38,9 +38,9 @@ function Tools(): JSX.Element {
   return (
     <Layout preview={false}>
       <Container>
-        <PostTitle>Tools</PostTitle>
         <article className="mb-32">
-          <div className="min-w-0 max-w-2xl mx-auto [overflow-wrap:anywhere]">
+          <div className="min-w-0 reading-column [overflow-wrap:anywhere]">
+            <PostTitle>Tools</PostTitle>
             <ToolsPeriodicTable size="small" showTitle={false} />
             <p className="text-lg leading-relaxed mb-8">
               A collection of browser utilities, personal dashboards, learning

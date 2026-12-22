@@ -15,8 +15,8 @@ export default function Feed({ posts }: { posts: FeedPost[] | null }) {
         <meta name="description" content="Recent shared links." />
       </Head>
       <Container>
-        <PostTitle>Feed</PostTitle>
-        <div className="mx-auto mb-32 max-w-2xl">
+        <div className="reading-column mb-32">
+          <PostTitle>Feed</PostTitle>
           <FeedList posts={posts} />
           <p className="mt-10 text-lg leading-relaxed">
             <a

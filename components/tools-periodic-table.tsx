@@ -1,5 +1,6 @@
-import { CSSProperties, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import styles from './tools-periodic-table.module.css'
 
 type Tool = {
   name: string
@@ -15,15 +16,19 @@ type Props = {
 
 const TOOLS_JSON_URL = 'https://dviramontes.github.io/tools/tools.json'
 
-type ElementTileStyle = CSSProperties & {
-  '--element-hue': string
-}
-
-function getElementTileStyle(index: number, total: number): ElementTileStyle {
-  const progress = total > 1 ? index / (total - 1) : 0
-
-  // Move smoothly from warm metals through metalloids to cool nonmetals.
-  return { '--element-hue': `${Math.round(12 + progress * 205)}deg` }
+const elements: Record<string, { label: string; group: string }> = {
+  'dark-pdf-reader': { label: 'PDF Reader', group: 'text' },
+  'file-diff': { label: 'File Diff', group: 'text' },
+  'citizenship-quiz-2025': { label: 'Civics', group: 'learning' },
+  textarea: { label: 'Textarea', group: 'text' },
+  'morse-card': { label: 'Morse Card', group: 'learning' },
+  dash: { label: 'Dash', group: 'data' },
+  'astoria-tech-news': { label: 'Tech News', group: 'data' },
+  'dotcom-analytics': { label: 'Analytics', group: 'data' },
+  invoice: { label: 'Invoice', group: 'utility' },
+  mallorca: { label: 'Mallorca', group: 'utility' },
+  zzz: { label: 'zZz', group: 'learning' },
+  polly: { label: 'Polly', group: 'utility' },
 }
 
 function getElementSymbol(name: string): string {
@@ -60,55 +65,33 @@ const ToolsPeriodicTable = ({ size = 'default', showTitle = true }: Props) => {
   return (
     <div className={isSmall ? 'mb-6' : 'mt-8 mb-12'}>
       {showTitle && (
-        <h2
-          className={`font-bold text-stone-800 dark:text-stone-100 ${
-            isSmall ? 'text-lg mb-3' : 'text-2xl mb-6'
-          }`}
-        >
+        <h2 className={isSmall ? 'mb-3 text-lg font-bold' : 'section-label'}>
           <Link href="/tools">Tools</Link>
         </h2>
       )}
-      <div
-        className={`flex flex-wrap mx-[5%] origin-top-left ${
-          isSmall ? 'scale-75 gap-2 sm:scale-100 sm:gap-1.5' : 'gap-3'
-        }`}
-      >
+      <div className={styles.table}>
         {tools.map((tool, index) => {
+          const element = elements[tool.slug]
           return (
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}
-              className="group relative"
+              className={styles.tile}
+              data-group={element?.group}
               title={tool.name}
+              aria-label={tool.name}
             >
-              <div
-                className={`tool-element rounded flex flex-col items-center justify-center transition-all duration-200 shadow-md hover:shadow-lg hover:scale-105 ${
-                  isSmall
-                    ? 'w-10 h-11 p-1 rounded-md'
-                    : 'w-16 h-18 p-2 rounded-lg'
+              <span className="self-start text-xs">{index + 1}</span>
+              <span
+                className={`font-bold leading-none ${
+                  isSmall ? 'text-2xl' : 'text-2xl md:text-4xl'
                 }`}
-                style={getElementTileStyle(index, tools.length)}
               >
-                <span
-                  className={`text-white/80 font-mono ${
-                    isSmall ? 'text-[6px]' : 'text-[10px]'
-                  }`}
-                >
-                  {index + 1}
-                </span>
-                <span
-                  className={`font-bold text-white leading-none ${
-                    isSmall ? 'text-sm' : 'text-2xl'
-                  }`}
-                >
-                  {getElementSymbol(tool.name)}
-                </span>
-                {!isSmall && (
-                  <span className="text-[8px] text-white/80 text-center leading-tight mt-1 truncate w-full px-1">
-                    {tool.name.split(' ')[0]}
-                  </span>
-                )}
-              </div>
+                {getElementSymbol(tool.name)}
+              </span>
+              <span className="w-full truncate text-center text-xs">
+                {element?.label ?? tool.name}
+              </span>
             </Link>
           )
         })}

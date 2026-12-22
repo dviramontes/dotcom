@@ -5,12 +5,13 @@ import {
   useEffect,
   useState,
 } from 'react'
+import { flushSync } from 'react-dom'
 
 type Theme = 'light' | 'dark'
 
 type ThemeContextValue = {
   theme: Theme
-  toggleTheme: () => void
+  toggleTheme: (button: HTMLButtonElement) => void
 }
 
 const THEME_STORAGE_KEY = 'theme'
@@ -20,6 +21,35 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle('dark', theme === 'dark')
   document.documentElement.style.colorScheme = theme
+}
+
+// The project's TypeScript DOM definitions predate the View Transition API.
+function eclipse(button: HTMLButtonElement, update: () => void) {
+  const doc = document as Document & {
+    startViewTransition?: (callback: () => void) => { finished: Promise<void> }
+  }
+  if (
+    !doc.startViewTransition ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    update()
+    return
+  }
+
+  const root = doc.documentElement
+  if (root.classList.contains('eclipse')) return
+
+  const { left, top, width, height } = button.getBoundingClientRect()
+  root.style.setProperty(
+    '--eclipse-origin',
+    `${left + width / 2}px ${top + height / 2}px`,
+  )
+  root.classList.add('eclipse')
+  const transition = doc.startViewTransition(() => flushSync(update))
+  transition.finished.finally(() => {
+    root.classList.remove('eclipse')
+    root.style.removeProperty('--eclipse-origin')
+  })
 }
 
 function getPreferredTheme(): Theme {
@@ -65,11 +95,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const value = {
     theme,
-    toggleTheme: () => {
-      const nextTheme = theme === 'dark' ? 'light' : 'dark'
-      setTheme(nextTheme)
-      localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
-      applyTheme(nextTheme)
+    toggleTheme: (button: HTMLButtonElement) => {
+      eclipse(button, () => {
+        const nextTheme = theme === 'dark' ? 'light' : 'dark'
+        setTheme(nextTheme)
+        applyTheme(nextTheme)
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
+      })
     },
   }
 
@@ -93,7 +125,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={(event) => toggleTheme(event.currentTarget)}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
       className="inline-flex items-center gap-2 rounded-full border border-stone-800/90 bg-stone-950/90 px-3 py-2 text-sm font-semibold text-stone-100 shadow-sm backdrop-blur transition-colors hover:border-stone-700 hover:text-white dark:border-stone-300/80 dark:text-stone-800 dark:hover:border-stone-400 dark:hover:text-stone-950"
     >

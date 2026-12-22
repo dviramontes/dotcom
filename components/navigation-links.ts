@@ -5,5 +5,6 @@ export const navigationLinks = [
   { href: '/bookshelf', label: 'Bookshelf' },
   { href: '/feed', label: 'Feed' },
   { href: '/about', label: 'About' },
+  { href: '/colophon', label: 'Colophon' },
   { href: '/feed.xml', label: 'RSS' },
 ]

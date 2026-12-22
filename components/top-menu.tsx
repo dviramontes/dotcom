@@ -4,7 +4,7 @@ import { navigationLinks } from './navigation-links'
 import { ThemeToggle } from './theme-toggle'
 
 const TopMenu = () => (
-  <header className="border-b border-stone-300/70 dark:border-stone-800">
+  <div className="border-b border-stone-300/70 dark:border-stone-800">
     <Container>
       <div className="flex items-start gap-4 py-4 sm:items-center">
         <nav aria-label="Main navigation" className="flex-1">
@@ -35,7 +35,7 @@ const TopMenu = () => (
         </div>
       </div>
     </Container>
-  </header>
+  </div>
 )
 
 export default TopMenu

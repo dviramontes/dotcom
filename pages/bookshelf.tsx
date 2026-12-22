@@ -23,9 +23,9 @@ function BookshelfPage({ bookshelf, error }: Props): JSX.Element {
         />
       </Head>
       <Container>
-        <PostTitle>Bookshelf</PostTitle>
         <article className="mb-32">
-          <div className="mx-auto max-w-2xl">
+          <div className="reading-column">
+            <PostTitle>Bookshelf</PostTitle>
             <p className="mb-10 text-lg leading-relaxed">
               Books I&apos;m reading and some I&apos;ve read, synced from{' '}
               <a

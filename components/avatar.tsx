@@ -10,12 +10,12 @@ const Avatar = ({ name, picture }: Props) => {
     <div className="flex items-center">
       <Image
         src={picture}
-        width={48}
-        height={48}
-        className="rounded-full mr-4"
+        width={36}
+        height={36}
+        className="rounded-full mr-3"
         alt={name}
       />
-      <div className="text-xl font-bold">{name}</div>
+      <div className="text-base font-semibold">{name}</div>
     </div>
   )
 }

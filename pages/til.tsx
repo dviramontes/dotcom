@@ -20,9 +20,9 @@ export default function Index({ allPosts }: Props) {
         </Head>
         <article>
           <Container>
-            <PostTitle>TIL</PostTitle>
             <article className="w-full">
               <div className="max-w-4xl mx-auto">
+                <PostTitle>TIL</PostTitle>
                 <TILTerminalList entries={allPosts} showTitle={false} />
               </div>
             </article>

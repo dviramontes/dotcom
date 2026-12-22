@@ -10,8 +10,6 @@ ogImage:
   url: '/assets/blog/using-git-worktrees/cover.png'
 ---
 
-# Git Worktrees for Parallel Branch Development
-
 If you've ever maintained separate checkouts of the same repository to work on
 multiple features or bug fixes at once, git worktrees are the upgrade to your development workflow.
 

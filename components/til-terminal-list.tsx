@@ -23,7 +23,7 @@ const TILTerminalList = ({ entries, limit, showTitle = true }: Props) => {
   return (
     <div className={`${showTitle ? 'mt-8 ' : ''}mb-12 max-w-[1300px]`}>
       {showTitle && (
-        <h2 className="mb-4 text-2xl font-bold text-stone-800 dark:text-stone-100">
+        <h2 className="section-label">
           <Link href="/til">Today I Learned</Link>
         </h2>
       )}

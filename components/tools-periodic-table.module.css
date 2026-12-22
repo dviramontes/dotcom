@@ -1,0 +1,45 @@
+.table {
+  @apply grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2;
+}
+
+/* Leave space between the left and right groups, like the first periods. */
+.tile:nth-child(2) {
+  grid-column: -2;
+}
+
+@media (min-width: 640px) {
+  .tile:nth-child(5) {
+    grid-column: -3;
+  }
+}
+
+.tile {
+  --hue: 158;
+  @apply flex min-w-0 flex-col items-center justify-between gap-1 rounded border px-1 py-2 md:px-2;
+  min-height: clamp(5.5rem, 10vw, 7.5rem);
+  border-color: hsl(var(--hue) 36% 45%);
+  background: hsl(var(--hue) 45% 92%);
+  color: hsl(var(--hue) 65% 21%);
+}
+
+.tile[data-group='learning'] {
+  --hue: 269;
+}
+
+.tile[data-group='data'] {
+  --hue: 207;
+}
+
+.tile[data-group='utility'] {
+  --hue: 31;
+}
+
+:global(.dark) .tile {
+  background: hsl(var(--hue) 32% 15%);
+  color: hsl(var(--hue) 80% 80%);
+}
+
+.tile:is(:hover, :focus-visible) {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}

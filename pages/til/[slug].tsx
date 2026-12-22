@@ -34,7 +34,7 @@ export default function TIL({ post, previousTIL, nextTIL, preview }: Props) {
           <EntryArticle
             title={post.excerpt}
             headTitle={post.excerpt}
-            ogImageUrl={post.ogImage.url}
+            ogImageUrl={post.ogImage?.url}
             coverImage={post.coverImage}
             date={post.date}
             author={post.author}

@@ -8,10 +8,10 @@ function About(): JSX.Element {
   return (
     <Layout preview={false}>
       <Container>
-        <PostTitle>About</PostTitle>
         <article className="mb-32">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-5xl">👋🏽 ¡Hola!</h2>
+          <div className="reading-column">
+            <PostTitle>About</PostTitle>
+            <p className="text-2xl font-semibold">👋🏽 ¡Hola!</p>
             <br />
             <p>
               My name is David Viramontes, I&apos;m originally from México
@@ -21,7 +21,22 @@ function About(): JSX.Element {
               Elixir, Clojure, Rust and Kotlin. Feel free to reach out about
               work opportunities and open source projects via the email below.
             </p>
-            <br />
+            <h2
+              id="why-a-horse"
+              className="mb-3 mt-8 scroll-mt-8 text-2xl font-bold"
+            >
+              Why a horse?
+            </h2>
+            <p>
+              I once helped put{' '}
+              <a
+                className="underline underline-offset-4"
+                href="https://www.vice.com/en/article/youll-never-look-at-a-404-error-page-again-the-same-after-this/"
+              >
+                a 3D horse on Vice’s 404 page
+              </a>
+              . The little pixel horse next to my name is a nod to that project.
+            </p>
             <HCard />
             <br />
             <p>Thanks for checking out my blog!</p>
