@@ -14,28 +14,20 @@ type Props = {
 
 const PostHeader = ({ title, coverImage, date, author, isTIL }: Props) => {
   return (
-    <>
-      <PostTitle isTIL={isTIL}>{title}</PostTitle>
-      <div className="hidden md:block md:mb-12">
-        <Avatar name={author.name} picture={author.picture} />
+    <header className="mb-8 md:mb-12">
+      <div className="reading-column -mt-6 border-t border-stone-400/60 pt-6 dark:border-stone-600">
+        <PostTitle isTIL={isTIL}>{title}</PostTitle>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Avatar name={author.name} picture={author.picture} />
+          <DateFormatter dateString={date} />
+        </div>
       </div>
       {coverImage && (
-        <div className="mb-8 md:mb-16 sm:mx-0">
+        <div className="mt-8">
           <CoverImage title={title} src={coverImage} />
         </div>
       )}
-
-      <div className="max-w-2xl mx-auto">
-        <div className="block md:hidden mb-6">
-          <Avatar name={author.name} picture={author.picture} />
-        </div>
-        <div className="flex">
-          <div className="mb-6 text-lg">
-            <DateFormatter dateString={date} />
-          </div>
-        </div>
-      </div>
-    </>
+    </header>
   )
 }
 

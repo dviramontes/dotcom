@@ -10,8 +10,6 @@ ogImage:
   url: '/assets/blog/stow/stow.png'
 ---
 
-# A Practical Guide to using Stow
-
 ## Introduction
 
 If you work on multiple machines like me, you've likely accumulated a collection of configuration files over time. In this blog post, I'll explain how I use GNU Stow to organize and manage dotfiles efficiently.

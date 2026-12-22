@@ -30,15 +30,15 @@ const PostPreview = ({
           <CoverImage slug={slug} title={title} src={coverImage} />
         </div>
       )}
-      <h3 className="text-3xl mb-3 leading-snug">
+      <h3 className="preview-title text-2xl md:text-3xl">
         <Link as={`${basePath}/${slug}`} href={`${basePath}/[slug]`}>
           <span className="hover:underline">{title}</span>
         </Link>
       </h3>
-      <div className="text-lg mb-4">
+      <div className="mb-3">
         <DateFormatter dateString={date} />
       </div>
-      <p className="text-lg leading-relaxed mb-4">{excerpt}</p>
+      <p className="excerpt">{excerpt}</p>
     </div>
   )
 }

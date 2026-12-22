@@ -1,14 +1,32 @@
-import { CMS_NAME } from '../lib/constants'
+import Image from 'next/image'
+import Link from 'next/link'
 import SubIntro from './subintro'
 
-const Intro = () => {
+const Intro = ({ isHome }: { isHome: boolean }) => {
+  const Name = isHome ? 'h1' : 'p'
   return (
-    <section className="flex-col md:flex-row flex items-center md:justify-between mt-16 mb-16 md:mb-12">
-      <h1 className="text-5xl md:text-8xl font-bold tracking-tighter leading-tight md:pr-8">
-        Blog
-      </h1>
-      <SubIntro />
-    </section>
+    <div className="flex flex-col-reverse items-center justify-center gap-5 pb-12 pt-16 text-center sm:flex-row sm:gap-8 sm:text-left">
+      <div>
+        <Name className="text-[clamp(1.75rem,6vw,3rem)] font-bold leading-tight tracking-tighter">
+          <Link href="/">David Viramontes</Link>
+        </Name>
+        <SubIntro />
+      </div>
+      <Link
+        href="/about"
+        aria-label="About David Viramontes"
+        className="rounded-full"
+      >
+        <Image
+          src="/assets/blog/authors/david.webp"
+          alt="David Viramontes"
+          width={128}
+          height={128}
+          priority
+          className="h-28 w-28 rounded-full border-2 border-[#0f1115] sm:h-32 sm:w-32 dark:border-0"
+        />
+      </Link>
+    </div>
   )
 }
 

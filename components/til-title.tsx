@@ -5,14 +5,10 @@ type Props = {
 }
 
 const TILTitle = ({ children }: Props) => {
-  const baseClasses =
-    'font-bold tracking-tighter leading-tight md:leading-none mb-12 text-center md:text-left'
-  const tilSizeClasses = 'text-4xl md:text-5xl lg:text-6xl'
-
   return (
-    <h1 className={`${baseClasses} ${tilSizeClasses}`}>
-      <span className="text-stone-800 dark:text-stone-100">TIL: </span>
-      <span className="text-brand">{children}</span>
+    <h1 className="page-title">
+      <span className="section-label block font-mono">Today I Learned</span>
+      {children}
     </h1>
   )
 }

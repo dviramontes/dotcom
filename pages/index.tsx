@@ -1,7 +1,6 @@
 import Container from '../components/container'
 import MorePosts from '../components/more-posts'
 import HeroPost from '../components/hero-post'
-import Intro from '../components/intro'
 import Layout from '../components/layout'
 import TILTerminalList from '../components/til-terminal-list'
 import ToolsPeriodicTable from '../components/tools-periodic-table'
@@ -26,13 +25,11 @@ export default function Index({ allPosts, allTILs }: Props) {
     <Layout>
       <Head>
         <title>dviramontes.com</title>
-        <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       </Head>
       <Container>
-        <Intro />
         {allTILs.length > 0 && <TILTerminalList entries={allTILs} limit={5} />}
         <ToolsPeriodicTable />
-        <h2 className="mb-4 text-2xl font-bold text-stone-800 dark:text-stone-100">
+        <h2 className="section-label">
           Posts
         </h2>
         {heroPost && (

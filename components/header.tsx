@@ -1,12 +1,16 @@
-import Link from 'next/link'
+import { useRouter } from 'next/router'
+import Container from './container'
+import Intro from './intro'
 
 const Header = () => {
+  const { pathname } = useRouter()
+
   return (
-    <h2 className="text-2xl md:text-4xl font-bold tracking-tight md:tracking-tighter leading-tight mb-20 mt-8">
-      <Link href="/">
-        <span className="hover:underline">Blog</span>
-      </Link>
-    </h2>
+    <header>
+      <Container>
+        <Intro isHome={pathname === '/'} />
+      </Container>
+    </header>
   )
 }
 

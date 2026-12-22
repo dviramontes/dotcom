@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Layout from '../../components/layout'
 import Container from '../../components/container'
-import Header from '../../components/header'
 import PostTitle from '../../components/post-title'
 
 type Tool = {
@@ -74,23 +73,24 @@ function ToolPage(): JSX.Element {
   return (
     <Layout preview={false}>
       <Container>
-        <Header />
         {loading && (
           <p className="text-stone-500 dark:text-stone-400">Loading...</p>
         )}
         {error && <p className="text-red-500">{error}</p>}
         {tool && (
           <>
-            <Link
-              href="/tools"
-              className="mb-4 inline-block text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-100"
-            >
-              ← Back to Tools
-            </Link>
-            <PostTitle>{tool.name}</PostTitle>
-            <p className="mb-6 w-full break-words overflow-hidden text-lg leading-relaxed text-stone-600 dark:text-stone-300">
-              {renderDescriptionWithLinks(tool.description)}
-            </p>
+            <div className="reading-column">
+              <Link
+                href="/tools"
+                className="mb-4 inline-block text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-100"
+              >
+                ← Back to Tools
+              </Link>
+              <PostTitle>{tool.name}</PostTitle>
+              <p className="mb-6 w-full break-words overflow-hidden text-lg leading-relaxed text-stone-600 dark:text-stone-300">
+                {renderDescriptionWithLinks(tool.description)}
+              </p>
+            </div>
             <div className="flex justify-end">
               <a
                 href={tool.url}

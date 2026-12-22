@@ -1,9 +1,7 @@
-const SubIntro = () => {
-  return (
-    <h4 className="text-center md:text-left text-lg mt-5 md:pl-8">
-      A software development blog by <b>David Viramontes</b>
-    </h4>
-  )
-}
+const SubIntro = () => (
+  <p className="mt-2 text-base text-stone-700 dark:text-stone-300 md:text-lg">
+    Software developer / NYC
+  </p>
+)
 
 export default SubIntro

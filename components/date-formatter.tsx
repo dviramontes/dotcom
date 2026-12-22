@@ -8,7 +8,7 @@ const DateFormatter = ({ dateString }: Props) => {
   const date = parseISO(dateString)
   return (
     <time
-      className="inline-flex items-center rounded-full bg-stone-200 px-2 py-0.5 text-sm font-medium text-stone-800 dark:bg-stone-800 dark:text-stone-200"
+      className="inline-flex items-center text-sm text-stone-600 dark:text-stone-400"
       dateTime={dateString}
     >
       <svg

@@ -8,7 +8,7 @@ type Props = {
 
 const TILPagination = ({ previousTIL, nextTIL }: Props) => {
   return (
-    <nav className="flex justify-between items-center mt-10 pt-6 max-w-2xl mx-auto">
+    <nav className="flex justify-between items-center mt-10 pt-6 reading-column">
       <div className="flex-1">
         {previousTIL && (
           <Link

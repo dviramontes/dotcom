@@ -11,11 +11,7 @@ const PostTitle = ({ children, isTIL }: Props) => {
     return <TILTitle>{children}</TILTitle>
   }
 
-  const baseClasses =
-    'font-bold tracking-tighter leading-tight md:leading-none mb-12 text-center md:text-left'
-  const defaultSizeClasses = 'text-5xl md:text-7xl lg:text-8xl'
-
-  return <h1 className={`${baseClasses} ${defaultSizeClasses}`}>{children}</h1>
+  return <h1 className="page-title">{children}</h1>
 }
 
 export default PostTitle

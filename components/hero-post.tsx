@@ -26,23 +26,23 @@ const HeroPost = ({
   return (
     <section>
       {coverImage && (
-        <div className="mb-8 md:mb-16 bg-repeat-x">
+        <div className="mb-6 md:mb-8">
           <CoverImage title={title} src={coverImage} slug={slug} />
         </div>
       )}
       <div className="md:grid md:grid-cols-2 md:gap-x-16 lg:gap-x-8 mb-20 md:mb-28">
         <div>
-          <h3 className="mb-4 text-4xl lg:text-5xl leading-tight hover:underline">
+          <h3 className="preview-title text-3xl md:text-4xl hover:underline">
             <Link as={`${basePath}/${slug}`} href={`${basePath}/[slug]`}>
               {title}
             </Link>
           </h3>
-          <div className="mb-4 md:mb-0 text-lg">
+          <div className="mb-4 md:mb-0">
             <DateFormatter dateString={date} />
           </div>
         </div>
         <div>
-          <p className="text-lg leading-relaxed mb-4">{excerpt}</p>
+          <p className="excerpt">{excerpt}</p>
           <Avatar name={author.name} picture={author.picture} />
         </div>
       </div>
