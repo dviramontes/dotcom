@@ -37,7 +37,6 @@ export default function TIL({ post, previousTIL, nextTIL, preview }: Props) {
             ogImageUrl={post.ogImage?.url}
             coverImage={post.coverImage}
             date={post.date}
-            author={post.author}
             content={post.content}
             isTIL
           >
@@ -60,7 +59,6 @@ export async function getStaticProps({ params }: Params) {
     'title',
     'date',
     'slug',
-    'author',
     'content',
     'ogImage',
     'coverImage',

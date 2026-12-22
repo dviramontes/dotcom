@@ -8,7 +8,6 @@ type TILType = {
     url: string
   }
   content: string
-  author: any
 }
 
 export default TILType

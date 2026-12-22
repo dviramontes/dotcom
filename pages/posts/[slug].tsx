@@ -33,7 +33,6 @@ export default function Post({ post, preview }: Props) {
             ogImageUrl={post.ogImage?.url}
             coverImage={post.coverImage}
             date={post.date}
-            author={post.author}
             content={post.content}
           />
         )}
@@ -53,7 +52,6 @@ export async function getStaticProps({ params }: Params) {
     'title',
     'date',
     'slug',
-    'author',
     'content',
     'excerpt',
     'ogImage',

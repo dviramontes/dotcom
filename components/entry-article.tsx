@@ -1,6 +1,5 @@
 import Head from 'next/head'
 import type { ReactNode } from 'react'
-import type Author from '../interfaces/author'
 import { SITE_URL } from '../lib/constants'
 import markdownStyles from './markdown-styles.module.css'
 import PostBody from './post-body'
@@ -8,7 +7,6 @@ import PostHeader from './post-header'
 import Webring from './webring'
 
 type Props = {
-  author: Author
   content: string
   coverImage: string
   date: string
@@ -21,7 +19,6 @@ type Props = {
 }
 
 const EntryArticle = ({
-  author,
   children,
   content,
   coverImage,
@@ -52,7 +49,6 @@ const EntryArticle = ({
       title={title}
       coverImage={coverImage}
       date={date}
-      author={author}
       isTIL={isTIL}
     />
     <PostBody content={content} />

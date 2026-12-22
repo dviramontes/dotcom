@@ -23,7 +23,7 @@ type Props = {
   feedPosts: FeedPost[] | null
 }
 
-const POST_FIELDS = ['title', 'date', 'slug', 'author', 'coverImage', 'excerpt']
+const POST_FIELDS = ['title', 'date', 'slug', 'coverImage', 'excerpt']
 const TIL_FIELDS = ['title', 'date', 'slug', 'coverImage', 'excerpt', 'content']
 const PREVIEW_COUNT = 3
 
@@ -49,7 +49,6 @@ export default function Index({
             title={heroPost.title}
             coverImage={heroPost.coverImage}
             date={heroPost.date}
-            author={heroPost.author}
             slug={heroPost.slug}
             excerpt={heroPost.excerpt}
           />
