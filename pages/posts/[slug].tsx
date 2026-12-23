@@ -8,13 +8,15 @@ import PostTitle from '../../components/post-title'
 import { CMS_NAME } from '../../lib/constants'
 import markdownToHtml from '../../lib/markdownToHtml'
 import type PostType from '../../interfaces/post'
+import type HeadingType from '../../interfaces/heading'
 
 type Props = {
   post: PostType
+  headings: HeadingType[]
   preview?: boolean
 }
 
-export default function Post({ post, preview }: Props) {
+export default function Post({ post, headings, preview }: Props) {
   const router = useRouter()
   const pageTitle = `${post.title} | ${CMS_NAME}`
   if (!router.isFallback && !post?.slug) {
@@ -34,6 +36,7 @@ export default function Post({ post, preview }: Props) {
             coverImage={post.coverImage}
             date={post.date}
             content={post.content}
+            headings={headings}
           />
         )}
       </Container>
@@ -57,7 +60,9 @@ export async function getStaticProps({ params }: Params) {
     'ogImage',
     'coverImage',
   ])
-  const content = await markdownToHtml(post.content || '')
+  const { html: content, headings } = await markdownToHtml(post.content || '', {
+    headingAnchors: true,
+  })
 
   return {
     props: {
@@ -65,6 +70,7 @@ export async function getStaticProps({ params }: Params) {
         ...post,
         content,
       },
+      headings,
     },
   }
 }

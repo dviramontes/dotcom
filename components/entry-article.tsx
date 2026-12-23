@@ -1,9 +1,11 @@
 import Head from 'next/head'
 import type { ReactNode } from 'react'
 import { SITE_URL } from '../lib/constants'
+import type HeadingType from '../interfaces/heading'
 import markdownStyles from './markdown-styles.module.css'
 import PostBody from './post-body'
 import PostHeader from './post-header'
+import TableOfContents from './table-of-contents'
 import Webring from './webring'
 
 type Props = {
@@ -12,6 +14,7 @@ type Props = {
   date: string
   description?: string
   headTitle: string
+  headings?: HeadingType[]
   isTIL?: boolean
   ogImageUrl?: string
   title: string
@@ -25,6 +28,7 @@ const EntryArticle = ({
   date,
   description,
   headTitle,
+  headings = [],
   isTIL,
   ogImageUrl,
   title,
@@ -51,6 +55,7 @@ const EntryArticle = ({
       date={date}
       isTIL={isTIL}
     />
+    <TableOfContents headings={headings} />
     <PostBody content={content} />
     {children}
     <hr className={markdownStyles.divider} />

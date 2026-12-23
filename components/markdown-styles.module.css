@@ -31,12 +31,50 @@
 }
 
 .markdown :is(h1, h2, h3, h4) {
-  @apply mb-3 font-bold tracking-tight text-stone-900;
+  @apply mb-3 scroll-mt-16 md:scroll-mt-6 font-bold tracking-tight text-stone-900;
   text-wrap: balance;
 }
 
 :global(.dark) .markdown :is(h1, h2, h3, h4) {
   @apply text-stone-100;
+}
+
+.markdown :global(.heading-anchor),
+:global(.dark) .markdown :global(.heading-anchor) {
+  color: inherit;
+  @apply no-underline hover:underline focus-visible:underline;
+}
+
+.markdown :global(.heading-anchor)::before {
+  content: '#';
+  content: '#' / '';
+  @apply mr-2 inline-block font-normal text-stone-600;
+}
+
+:global(.dark) .markdown :global(.heading-anchor)::before {
+  @apply text-stone-400;
+}
+
+.markdown :global(.heading-anchor):is(:hover, :focus-visible)::before {
+  @apply text-emerald-800;
+}
+
+:global(.dark)
+  .markdown
+  :global(.heading-anchor):is(:hover, :focus-visible)::before {
+  @apply text-emerald-300;
+}
+
+@media (min-width: 768px) {
+  .markdown :is(h1, h2, h3, h4) {
+    position: relative;
+  }
+
+  .markdown :global(.heading-anchor)::before {
+    position: absolute;
+    top: 0;
+    right: 100%;
+  }
 }
 
 .markdown :is(h1, h2) {

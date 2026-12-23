@@ -64,7 +64,7 @@ export async function getStaticProps({ params }: Params) {
     'coverImage',
     'excerpt',
   ])
-  const content = await markdownToHtml(post.content || '')
+  const { html: content } = await markdownToHtml(post.content || '')
 
   const { previousTIL, nextTIL } = getPreviousAndNextTIL(params.slug, [
     'title',
