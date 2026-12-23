@@ -12,7 +12,9 @@ ogImage:
 
 These are my notes on finding, monitoring, and stopping processes from the terminal on macOS and Linux.
 
-Almost every command you run in a terminal starts a new process. When you type `ls`, your shell (zsh, bash, fish, etc.) creates a process to execute it. The exceptions are shell builtins like `cd`, which run inside the shell's own process. Each process has an ID (PID), uses system resources, and can be monitored with tools like `ps` and `top`.
+Almost every command you run in a terminal starts a new process. When you type `ls`, your shell (zsh, bash, fish, etc.) creates a process to execute it. The exceptions are shell builtins like `cd`, which run inside the shell's own process.
+
+Each process has an ID (PID) and uses system resources like CPU and memory.
 
 ## Find and inspect processes
 
@@ -59,10 +61,15 @@ For a live view, use `top`, or `htop` if you have it installed.
 
 ## Stop a process
 
-Ask it to exit with `TERM` first, which gives it a chance to clean up. Only escalate to `KILL` (the same as `kill -9`) if it doesn't respond:
+Start with `TERM`, which gives the process a chance to clean up:
 
 ```bash
 kill -TERM <pid>
+```
+
+If it doesn't respond, escalate to `KILL` (the same as `kill -9`):
+
+```bash
 kill -KILL <pid>
 ```
 
@@ -123,11 +130,13 @@ On Linux:
 strace -p <pid>
 ```
 
-On macOS, where System Integrity Protection can limit what you can trace:
+On macOS:
 
 ```bash
 sudo dtruss -p <pid>
 ```
+
+System Integrity Protection can limit what `dtruss` is able to trace.
 
 ## Check on services
 
@@ -147,7 +156,9 @@ launchctl list | grep -i <name>
 
 ## Bonus: keep a command out of your history
 
-Start a command with a space and your shell can leave it out of its history file, which is handy when the command contains something sensitive. Note the extra space after the `$` prompt:
+Your shell can leave a command out of its history file if you start it with a space. This is handy when the command contains something sensitive.
+
+Note the extra space after the `$` prompt:
 
 ```bash
 $  export API_KEY=abc123
@@ -165,19 +176,21 @@ In bash, set it in `~/.bashrc`:
 HISTCONTROL=ignorespace
 ```
 
-This only affects history. It doesn't hide the process: while a command runs, other users on the system may still be able to see it, arguments included, with `ps`.
+The process itself isn't hidden. While a command runs, other users on the system may still be able to see it, arguments included, with `ps`.
 
 ## Bonus: watch a command for changes
 
-`watch` reruns a command on an interval and shows the latest output. Most Linux distributions include it. On macOS, install it with `brew install watch`.
+`watch` reruns a command on an interval and shows the latest output. It's handy for anything that changes over time, like Kubernetes pods during a rollout.
 
-It's handy for anything that changes over time, like Kubernetes pods during a rollout. Refresh every second, with `-d` highlighting what changed since the last run:
+Most Linux distributions include it. On macOS, install it with `brew install watch`.
+
+Refresh every second, with `-d` highlighting what changed since the last run:
 
 ```bash
 watch -n 1 -d kubectl get pods
 ```
 
-You'll see old pods terminate while new ones go from `Pending` to `ContainerCreating` to `Running`.
+You'll see old pods terminate while new ones go from `Pending` to `ContainerCreating` to `Running`. Press `Ctrl+C` to stop watching.
 
 Use `-g` to exit as soon as the output changes. This waits until a deployment's number of ready replicas changes, then prints a message:
 
@@ -185,6 +198,4 @@ Use `-g` to exit as soon as the output changes. This waits until a deployment's 
 watch -g "kubectl get deployment <name> -o jsonpath='{.status.readyReplicas}'" && echo 'ready replicas changed'
 ```
 
-Avoid using `-g` with plain `kubectl get pods`. Its `AGE` column keeps changing, so `watch` would exit even if nothing happened to your pods.
-
-Press `Ctrl+C` to stop watching.
+Avoid using `-g` with plain `kubectl get pods`. Its `AGE` column shows the time since each pod was created, so the output changes even when nothing happened to your pods.
