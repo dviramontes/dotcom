@@ -19,12 +19,16 @@ export default function Colophon() {
             into HTML and Prism highlighting the code.
           </p>
           <p>
-            The typeface is{' '}
+            This site uses{' '}
+            <a className="underline" href="https://elanor.earendil.com/fonts/">
+              Mallos Serif
+            </a>{' '}
+            for text and headings and{' '}
             <a className="underline" href="https://servermono.com/">
               Server Mono
-            </a>
-            , served from this site. Tailwind CSS handles the layout and both
-            color themes.
+            </a>{' '}
+            for code. Both fonts are hosted here. Tailwind CSS handles the
+            layout and both color themes.
           </p>
           <p>
             The{' '}

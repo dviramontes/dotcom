@@ -1,4 +1,20 @@
 @font-face {
+  font-family: 'Mallos Serif';
+  src: url('/fonts/MallosSerif-Variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Mallos Serif';
+  src: url('/fonts/MallosSerif-Italic-Variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Server Mono';
   src: url('/fonts/ServerMono-Regular.woff2') format('woff2');
   font-weight: normal;
@@ -11,7 +27,7 @@
 @tailwind utilities;
 
 body {
-  @apply font-mono;
+  @apply font-serif;
   background-color: #e7e5e4;
   color: #1c1917;
   transition: background-color 200ms ease, color 200ms ease;

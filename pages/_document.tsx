@@ -29,7 +29,7 @@ export default class MyDocument extends Document {
         <Head>
           <link
             rel="preload"
-            href="/fonts/ServerMono-Regular.woff2"
+            href="/fonts/MallosSerif-Variable.woff2"
             as="font"
             type="font/woff2"
             crossOrigin="anonymous"

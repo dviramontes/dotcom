@@ -6,6 +6,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
+        serif: ['Mallos Serif', ...defaultTheme.fontFamily.serif],
         mono: ['Server Mono', ...defaultTheme.fontFamily.mono],
       },
       colors: {
