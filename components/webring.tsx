@@ -1,46 +1,51 @@
-import React from 'react'
+import styles from './webring.module.css'
 
-interface WebringProps {
+type Props = {
   className?: string
 }
 
-const Webring: React.FC<WebringProps> = ({ className = '' }) => {
-  const webringData = {
-    name: 'IndieWeb Ring',
-    current: 'https://dviramontes.com',
-    random: {
-      name: '🎲',
-      url: 'https://xn--sr8hvo.ws/random',
-    },
-    home: {
-      name: '@',
-      url: 'https://xn--sr8hvo.ws',
-    },
-  }
+const RING_URL = 'https://xn--sr8hvo.ws'
 
+const Webring = ({ className = '' }: Props) => {
   return (
-    <div className={`pt-4 mb-4 mt-4 ${className}`}>
-      <div className="flex items-center justify-center space-x-3 text-sm text-stone-500 dark:text-stone-400">
+    <nav aria-label="IndieWeb Ring" className={`my-4 pt-4 ${className}`}>
+      <div className={styles.ring}>
         <a
-          href={webringData.home.url}
-          className="font-bold text-stone-700 transition-colors hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-white"
-          title="Learn more about this webring"
+          href={`${RING_URL}/previous`}
+          className={styles.link}
+          aria-label="Previous site in the ring"
         >
-          {webringData.home.name}
+          <span aria-hidden="true">←</span>
+          <span aria-hidden="true" className="hidden sm:inline">
+            Prev
+          </span>
         </a>
-        <span className="text-stone-400 dark:text-stone-500">•</span>
-        <span className="font-semibold">{webringData.name}</span>
-        <span className="text-stone-400 dark:text-stone-500">•</span>
-
+        <a href={RING_URL} className={`${styles.link} font-bold`}>
+          <span aria-hidden="true">🕸💍</span>
+          IndieWeb Ring
+        </a>
         <a
-          href={webringData.random.url}
-          className="font-bold text-stone-700 transition-colors hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-white"
-          title="Visit a random site in the ring"
+          href={`${RING_URL}/random`}
+          className={styles.link}
+          aria-label="Random site in the ring"
         >
-          {webringData.random.name}
+          <span aria-hidden="true">🎲</span>
+          <span aria-hidden="true" className="hidden sm:inline">
+            Random
+          </span>
+        </a>
+        <a
+          href={`${RING_URL}/next`}
+          className={styles.link}
+          aria-label="Next site in the ring"
+        >
+          <span aria-hidden="true" className="hidden sm:inline">
+            Next
+          </span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
-    </div>
+    </nav>
   )
 }
 
