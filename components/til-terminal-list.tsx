@@ -38,11 +38,11 @@ const TILTerminalList = ({ entries, limit, showTitle = true }: Props) => {
                 href={`/til/${entry.slug}`}
                 className="block rounded px-2 py-1 transition-colors duration-150 hover:bg-[#2f2926] hover:text-white"
               >
-                <div className="flex flex-nowrap items-center">
-                  <span className="text-blue-400 mr-2 hidden sm:inline">
+                <div className="flex items-center whitespace-nowrap">
+                  <span className="text-blue-400 mr-2 hidden md:inline">
                     .rw-r--r--
                   </span>
-                  <span className="text-green-400 mr-2 hidden sm:inline">
+                  <span className="text-green-400 mr-2 hidden md:inline">
                     dv
                   </span>
                   <span className="text-purple-400 mr-2 hidden sm:inline">
