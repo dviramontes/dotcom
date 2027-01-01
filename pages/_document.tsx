@@ -47,6 +47,8 @@ export default class MyDocument extends Document {
             <>
               <script
                 async
+                integrity="sha384-c+C2UwRISAgNqB0X4v+B3AwSwn/eZh9Npuijq/Ugqc2NjtWY0NylCFUrWNkucSxC"
+                crossOrigin="anonymous"
                 src="https://dotcom-traffic.exe.xyz/js/pa-RHp0hBz45o-1REw1HUgWp.js"
               />
               <script dangerouslySetInnerHTML={{ __html: plausibleScript }} />
