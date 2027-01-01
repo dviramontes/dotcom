@@ -17,6 +17,19 @@ const themeScript = `
   })()
 `
 
+// Set only for deployments approved to send pageviews.
+const analyticsEnabled = process.env.PLAUSIBLE_ENABLED === 'true'
+
+const plausibleScript = `
+  window.plausible = window.plausible || function () {
+    (window.plausible.q = window.plausible.q || []).push(arguments)
+  }
+  window.plausible.init = window.plausible.init || function (options) {
+    window.plausible.o = options || {}
+  }
+  window.plausible.init()
+`
+
 export default class MyDocument extends Document {
   render() {
     return (
@@ -30,6 +43,15 @@ export default class MyDocument extends Document {
             crossOrigin="anonymous"
           />
           <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+          {analyticsEnabled && (
+            <>
+              <script
+                async
+                src="https://dotcom-traffic.exe.xyz/js/pa-RHp0hBz45o-1REw1HUgWp.js"
+              />
+              <script dangerouslySetInnerHTML={{ __html: plausibleScript }} />
+            </>
+          )}
         </Head>
         <body>
           <Main />
