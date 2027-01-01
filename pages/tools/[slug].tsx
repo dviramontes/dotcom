@@ -40,6 +40,7 @@ function ToolPage(): JSX.Element {
 
   useEffect(() => {
     if (!slug) return
+    setLoading(true)
     setTool(null)
     setError(null)
 
