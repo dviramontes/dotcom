@@ -10,6 +10,17 @@ ogImage:
   url: '/assets/blog/self-hosted-analytics/plausible-ce.png'
 ---
 
+**[2026.12.31] Update**: This post originally installed Plausible
+v3.2.0, which is affected by
+[CVE-2026-8467](https://github.com/plausible/analytics/security/advisories/GHSA-mhcv-h7gf-57cf),
+a critical flaw that lets anyone run code on your server without logging in.
+If you followed along, upgrade to v3.2.2 or later, which also fixes a
+[second vulnerability](https://github.com/plausible/analytics/security/advisories/GHSA-g297-gc38-5wjr),
+and check your logs for requests to `/storybook`. If you find any, assume the
+container was compromised and replace its secrets.
+
+---
+
 I've been wanting to collect basic analytics on this blog and the other small
 sites I've deployed for personal use. Nothing fancy — just enough to know what
 people read and where they come from. The two requirements: I don't want to
@@ -53,7 +64,7 @@ proxy and TLS bits filled in.
 ## Step 1: Clone the repository
 
 ```bash
-git clone -b v3.2.0 --single-branch https://github.com/plausible/community-edition plausible-ce
+git clone -b v3.2.2 --single-branch https://github.com/plausible/community-edition plausible-ce
 cd plausible-ce
 ```
 
@@ -104,9 +115,9 @@ ssh exe.dev share set-public example
 ```
 
 If you skip this step, requests to `/js/script.js` and `/api/event` get
-redirected to the login page and no analytics data is collected. Plausible
-has its own dashboard auth, so the data behind the dashboard is still
-protected even with the proxy public.
+redirected to the login page and no analytics data is collected. Running it
+exposes the whole app, not just those two routes, so keep Plausible up to date
+and see the note on reverse proxies [below](#notes-and-gotchas).
 
 ## Step 5: Start the services
 
@@ -116,7 +127,7 @@ docker compose up -d
 
 This starts three containers:
 
-- **`plausible`** (`ghcr.io/plausible/community-edition:v3.2.0`) — the web app
+- **`plausible`** (`ghcr.io/plausible/community-edition:v3.2.2`) — the web app
   and analytics ingestion endpoint.
 - **`plausible_db`** (`postgres:16-alpine`) — stores users, sites, and settings.
 - **`plausible_events_db`** (`clickhouse/clickhouse-server:24.12-alpine`) —
@@ -190,8 +201,8 @@ docker compose down -v
 - **Data persistence**: All data lives in Docker volumes (`db-data`, `event-data`,
   `event-logs`, `plausible-data`). Back those up if the data matters to you.
 - **Public proxy means public dashboard login**: Anyone on the internet can
-  reach the login page and try to send events. Plausible's own auth is what
-  keeps the data safe. If that's not good enough, put a reverse proxy in
+  reach the login page and try to send events, and Plausible's own auth won't
+  help against a flaw like the one above. It's safer to put a reverse proxy in
   front that only allows public access to `/js/*` and `/api/event`, and
   requires auth for everything else.
 
