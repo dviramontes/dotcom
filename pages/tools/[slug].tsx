@@ -4,15 +4,7 @@ import Link from 'next/link'
 import Layout from '../../components/layout'
 import Container from '../../components/container'
 import PostTitle from '../../components/post-title'
-
-type Tool = {
-  name: string
-  description: string
-  slug: string
-  url: string
-}
-
-const TOOLS_JSON_URL = 'https://dviramontes.github.io/tools/tools.json'
+import { fetchTools, Tool } from '../../lib/tools'
 
 function renderDescriptionWithLinks(text: string): (string | JSX.Element)[] {
   const urlRegex = /(https?:\/\/[^\s]+)/g
@@ -48,15 +40,12 @@ function ToolPage(): JSX.Element {
 
   useEffect(() => {
     if (!slug) return
+    setTool(null)
+    setError(null)
 
-    fetch(TOOLS_JSON_URL)
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to fetch tools')
-        return res.json()
-      })
-      .then((data) => {
-        const tools = data.tools || data
-        const found = tools.find((t: Tool) => t.slug === slug)
+    fetchTools()
+      .then((tools) => {
+        const found = tools.find((t) => t.slug === slug)
         if (found) {
           setTool(found)
         } else {
