@@ -1,20 +1,12 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import styles from './tools-periodic-table.module.css'
-
-type Tool = {
-  name: string
-  slug: string
-  description: string
-  url: string
-}
+import { fetchTools, Tool } from '../lib/tools'
 
 type Props = {
   size?: 'default' | 'small'
   showTitle?: boolean
 }
-
-const TOOLS_JSON_URL = 'https://dviramontes.github.io/tools/tools.json'
 
 const elements: Record<string, { label: string; group: string }> = {
   'dark-pdf-reader': { label: 'PDF Reader', group: 'text' },
@@ -24,7 +16,6 @@ const elements: Record<string, { label: string; group: string }> = {
   'morse-card': { label: 'Morse Card', group: 'learning' },
   dash: { label: 'Dash', group: 'data' },
   'astoria-tech-news': { label: 'Tech News', group: 'data' },
-  'dotcom-analytics': { label: 'Analytics', group: 'data' },
   invoice: { label: 'Invoice', group: 'utility' },
   mallorca: { label: 'Mallorca', group: 'utility' },
   zzz: { label: 'zZz', group: 'learning' },
@@ -43,10 +34,9 @@ const ToolsPeriodicTable = ({ size = 'default', showTitle = true }: Props) => {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch(TOOLS_JSON_URL)
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((data) => {
-        setTools(data.tools || data)
+    fetchTools()
+      .then((tools) => {
+        setTools(tools)
         setLoading(false)
       })
       .catch(() => setLoading(false))

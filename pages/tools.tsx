@@ -4,15 +4,7 @@ import Layout from '../components/layout'
 import Container from '../components/container'
 import PostTitle from '../components/post-title'
 import ToolsPeriodicTable from '../components/tools-periodic-table'
-
-type Tool = {
-  name: string
-  description: string
-  slug: string
-  url: string
-}
-
-const TOOLS_JSON_URL = 'https://dviramontes.github.io/tools/tools.json'
+import { fetchTools, Tool } from '../lib/tools'
 
 function Tools(): JSX.Element {
   const [tools, setTools] = useState<Tool[]>([])
@@ -20,13 +12,9 @@ function Tools(): JSX.Element {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch(TOOLS_JSON_URL)
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to fetch tools')
-        return res.json()
-      })
-      .then((data) => {
-        setTools(data.tools || data)
+    fetchTools()
+      .then((tools) => {
+        setTools(tools)
         setLoading(false)
       })
       .catch((err) => {
